@@ -1,8 +1,25 @@
-# SizeCraft
+<p align="center">
+  <img src="assets/icon.svg" width="128" height="128" alt="SizeCraft icon">
+</p>
 
-A free disk space analyser for Windows home users, written in Rust. It shows what is using the space on your drives and helps you free it up safely.
+<h1 align="center">SizeCraft</h1>
 
-Inspired by tools such as TreeSize, WinDirStat and WizTree; SizeCraft is an independent project and shares no code with them.
+<p align="center">
+  A free disk space analyser for Windows home users, written in Rust.<br>
+  It shows what is using the space on your drives and helps you free it up safely.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CroatianApoxyomenos/SizeCraft?color=blue" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Platform: Windows 10 | 11">
+  <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/made%20with-Rust-orange?logo=rust&logoColor=white" alt="Made with Rust"></a>
+  <img src="https://img.shields.io/badge/rust-1.85%2B-orange" alt="Rust 1.85 or newer">
+  <a href="https://github.com/CroatianApoxyomenos/SizeCraft/commits/main"><img src="https://img.shields.io/github/last-commit/CroatianApoxyomenos/SizeCraft" alt="Last commit"></a>
+  <a href="https://github.com/CroatianApoxyomenos/SizeCraft/stargazers"><img src="https://img.shields.io/github/stars/CroatianApoxyomenos/SizeCraft?style=flat" alt="GitHub stars"></a>
+</p>
+
+<p align="center"><sub>Inspired by tools such as TreeSize, WinDirStat and WizTree; SizeCraft is an independent project and shares no code with them.</sub></p>
 
 ## Features
 

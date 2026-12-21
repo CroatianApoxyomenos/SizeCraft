@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>SizeCraft</title>
+  <defs>
+    <!-- light from the top left, as on the app's treemap tiles -->
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26364a"/>
+      <stop offset="1" stop-color="#16202d"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <g>
+    <rect x="28" y="28" width="116" height="200" rx="10" fill="#5082c8"/>
+    <rect x="152" y="28" width="76" height="108" rx="10" fill="#5aaa5a"/>
+    <rect x="152" y="144" width="34" height="84" rx="8" fill="#c88c3c"/>
+    <rect x="194" y="144" width="34" height="46" rx="8" fill="#c85050"/>
+    <rect x="194" y="198" width="34" height="30" rx="8" fill="#9664be"/>
+  </g>
+  <g fill="url(#shade)">
+    <rect x="28" y="28" width="116" height="200" rx="10"/>
+    <rect x="152" y="28" width="76" height="108" rx="10"/>
+    <rect x="152" y="144" width="34" height="84" rx="8"/>
+    <rect x="194" y="144" width="34" height="46" rx="8"/>
+    <rect x="194" y="198" width="34" height="30" rx="8"/>
+  </g>
+</svg>
