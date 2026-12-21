@@ -21,6 +21,10 @@
 
 <p align="center"><sub>Inspired by tools such as TreeSize, WinDirStat and WizTree; SizeCraft is an independent project and shares no code with them.</sub></p>
 
+<p align="center">
+  <img src="assets/screenshots/folder-tree.png" alt="SizeCraft showing the folder tree with size bars and the treemap of C:\Windows">
+</p>
+
 ## Features
 
 **See where the space goes**
@@ -48,6 +52,14 @@
 - Network shares, including connecting with another account.
 - Light and dark themes.
 - A command line tool for everything above.
+
+## Screenshots
+
+| | |
+|---|---|
+| <img src="assets/screenshots/drives.png" alt="Drives overview"><br>**Drives:** used and free space at a glance | <img src="assets/screenshots/clean-up.png" alt="Clean up"><br>**Clean up:** what can be removed safely, with sizes |
+| <img src="assets/screenshots/similar-photos.png" alt="Similar photos"><br>**Similar photos:** resized and re-saved copies of the same picture | <img src="assets/screenshots/duplicates.png" alt="Duplicate files"><br>**Duplicates:** identical files with their BLAKE3 hash |
+| <img src="assets/screenshots/file-groups.png" alt="File groups chart"><br>**File groups:** which kinds of files use the space | <img src="assets/screenshots/light-theme.png" alt="Light theme"><br>**Light theme:** or dark, or follow Windows |
 
 ## Get SizeCraft
 
