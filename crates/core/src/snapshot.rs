@@ -84,13 +84,9 @@ impl Snapshot {
     }
 }
 
-/// `%LOCALAPPDATA%\SizeCraft\history` (or `./history` when unset).
+/// `history` in the data folder (`settings::data_dir`).
 pub fn history_dir() -> PathBuf {
-    std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("SizeCraft")
-        .join("history")
+    crate::settings::data_dir().join("history")
 }
 
 /// File name safe key for a root path, e.g. `C__Users_me`.

@@ -10,3 +10,6 @@ eframe = "0.38.1"
 egui_extras = "0.38.1"
 rfd = "0.18.0"
 sizecraft-core = { version = "0.1.0", path = "../core" }
+
+[build-dependencies]
+embed-resource = "3.0.12"

@@ -1,8 +1,22 @@
 //! Settings shared by the app and the command line, stored as JSON in
-//! `%LOCALAPPDATA%\SizeCraft\settings.json`.
+//! `settings.json` in the data folder (`data_dir`).
 
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+/// Where settings, locks and history are kept: `%LOCALAPPDATA%\SizeCraft`, or,
+/// for the portable version (a `portable.txt` next to the program), a
+/// `SizeCraft-data` folder next to the program.
+pub fn data_dir() -> PathBuf {
+    let exe_dir = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf));
+    portable_dir(exe_dir.as_deref()).unwrap_or_else(|| {
+        std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("SizeCraft")
+    })
+}
+
+fn portable_dir(exe_dir: Option<&Path>) -> Option<PathBuf> {
+    exe_dir.filter(|d| d.join("portable.txt").is_file()).map(|d| d.join("SizeCraft-data"))
+}
 
 /// A named file group and the extensions (without dot, lower case) in it.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -48,7 +62,7 @@ pub fn default_groups() -> Vec<GroupDef> {
 
 impl Settings {
     pub fn path() -> PathBuf {
-        std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("SizeCraft").join("settings.json")
+        data_dir().join("settings.json")
     }
 
     /// The saved settings, or the defaults when there are none or the file is unreadable.
@@ -67,5 +81,20 @@ impl Settings {
     /// True when `path` is locked or inside a locked folder, or contains a locked item.
     pub fn touches_locked(&self, path: &str) -> bool {
         self.locked.iter().any(|l| crate::format::is_under(path, l) || crate::format::is_under(l, path))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn portable_marker_moves_the_data_folder() {
+        let dir = std::env::temp_dir().join(format!("sizecraft-portable-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(portable_dir(Some(&dir)), None);
+        std::fs::write(dir.join("portable.txt"), "").unwrap();
+        assert_eq!(portable_dir(Some(&dir)), Some(dir.join("SizeCraft-data")));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

@@ -49,15 +49,31 @@
 - Light and dark themes.
 - A command line tool for everything above.
 
-## Download and build
+## Get SizeCraft
 
-There is no installer yet. To build it yourself you need Rust (stable) on Windows:
+There are two ways to get it. Both give you the same program.
+
+### Option 1: the portable version (easiest)
+
+1. Download `SizeCraft-<version>-portable-win64.zip` from the [Releases page](https://github.com/CroatianApoxyomenos/SizeCraft/releases).
+2. Unpack it anywhere: your Documents, the desktop or a USB stick.
+3. Run `SizeCraft.exe`.
+
+Nothing is installed. Settings, locks and history stay in a `SizeCraft-data` folder next to the program, so to remove SizeCraft you simply delete its folder. `sizecraft-cli.exe` in the same folder is the command line version.
+
+Windows SmartScreen may warn the first time, because the program is new and not signed: choose **More info → Run anyway**.
+
+### Option 2: build it yourself
+
+You need Windows 10 or 11 and [Rust](https://www.rust-lang.org/tools/install) (stable). Then:
 
 ```
+git clone https://github.com/CroatianApoxyomenos/SizeCraft.git
+cd SizeCraft
 cargo build --release
 ```
 
-This makes `target/release/sizecraft-gui.exe` (the app) and `target/release/sizecraft.exe` (the command line). Run the tests with `cargo test`; a few more that need administrator rights or touch the system run with `cargo test -- --ignored`.
+This makes `target/release/sizecraft-gui.exe` (the app) and `target/release/sizecraft.exe` (the command line). Run the tests with `cargo test`; a few more that need administrator rights or touch the system run with `cargo test -- --ignored`. `scripts/package-portable.ps1` builds the portable zip into `dist/`.
 
 The project is three crates:
 
@@ -97,7 +113,7 @@ sizecraft schedule list
 
 ## Settings
 
-Settings, locks and history are kept in `%LOCALAPPDATA%\SizeCraft`.
+Settings, locks and history are kept in `%LOCALAPPDATA%\SizeCraft`, or, in the portable version, in the `SizeCraft-data` folder next to the program (when a `portable.txt` file is there).
 
 ## License
 
